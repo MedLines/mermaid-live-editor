@@ -78,16 +78,13 @@ const buildUtmParams = ({
   utmMedium: string;
 }): URLSearchParams =>
   new URLSearchParams({
-    utm_campaign: utmCampaign,
+    utm_source: C.utmSource,
     utm_medium: utmMedium,
-    utm_source: C.utmSource
+    utm_campaign: utmCampaign
   });
 
-export const getCheckoutUrl = (utm: { utmCampaign: string; utmMedium: string }): string => {
-  const params = buildUtmParams(utm);
-  params.set('coupon', 'arDfyFT8');
-  params.set('tier', 'plus');
-  return `${MCBaseURL}/app/user/billing/checkout?${params.toString()}`;
+export const getSignUpUrl = (utm: { utmCampaign: string; utmMedium: string }): string => {
+  return `${MCBaseURL}/app/sign-up?${buildUtmParams(utm).toString()}`;
 };
 
 // Signs up, then lands in Mermaid Flow's cold start (mermaid.ai's own Flow sign-up link).
